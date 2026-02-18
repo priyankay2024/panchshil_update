@@ -107,6 +107,17 @@ else
     log "Database file $DB_FILE does not exist. Skipping removal."
 fi
 
+# 7️⃣ Update cygnus-protocol-services.conf
+CONF_FILE="/etc/cygnus-protocol-services.conf"
+log "Updating configuration in $CONF_FILE..."
+
+# Append tor-modbus configuration lines
+echo "tor-modbus.port=8081" >> "$CONF_FILE" || exit_on_error "Failed to write tor-modbus.port to $CONF_FILE"
+echo "tor-modbus.enabled=true" >> "$CONF_FILE" || exit_on_error "Failed to write tor-modbus.enabled to $CONF_FILE"
+echo "tor-modbus.licensed=true" >> "$CONF_FILE" || exit_on_error "Failed to write tor-modbus.licensed to $CONF_FILE"
+
+log "Configuration updated successfully in $CONF_FILE"
+
 log "========== Script Completed Successfully =========="
 exit 0
 
