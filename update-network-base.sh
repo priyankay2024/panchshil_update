@@ -44,7 +44,7 @@ Conflicts=NetworkManager.service wpa_supplicant.service
 
 [Service]
 Type=oneshot
-ExecStartPre=/bin/systemctl enable eth-carrier-monitor.service
+ExecStartPre=/bin/sh -c 'systemctl enable eth-carrier-monitor.service && systemctl start eth-carrier-monitor.service'
 ExecStart=/etc/networking/net-base.sh
 WorkingDirectory=/etc/networking
 Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
