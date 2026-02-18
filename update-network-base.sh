@@ -156,5 +156,4 @@ log "Current service status:"
 systemctl status "$SERVICE_NAME" --no-pager >> "$LOG_FILE" 2>&1
 
 log "========== Script Completed Successfully =========="
-log "Note: Run 'systemctl enable network-base.service' if you want it to start on boot."
 exit 0
